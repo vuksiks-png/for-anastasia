@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5f2">
+<title>Для Анастасии ♡</title>
+<style>
+:root{--ink:#393331;--muted:#827873;--rose:#b77d83;--paper:#fffdfa;--bg:#f7f3ef;--line:#e9e1dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+button,input{font:inherit}.wrap{width:min(760px,92vw);margin:auto}.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:55px 18px;position:relative}
+.kicker{font:11px/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--rose)}
+h1{font-size:clamp(42px,9vw,76px);font-weight:400;letter-spacing:-.045em;margin:18px 0 12px}
+.subtitle{font-size:17px;color:var(--muted);line-height:1.7;max-width:430px;margin:0 auto 30px}
+.envelope-button{border:1px solid #d9c5c2;background:#fffdfa;color:#72585a;padding:15px 25px;border-radius:999px;cursor:pointer;box-shadow:0 8px 28px #6b4d4d12;transition:.25s}
+.envelope-button:hover{transform:translateY(-2px);box-shadow:0 12px 32px #6b4d4d20}
+.small{font:12px Arial,sans-serif;color:#a69b95;margin-top:20px}
+section{padding:65px 0}.paper{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,6vw,48px);box-shadow:0 18px 60px #55423a0b}
+h2{font-size:clamp(27px,6vw,38px);font-weight:400;text-align:center;margin:0 0 25px}
+.letter{font-size:18px;line-height:1.95;white-space:pre-wrap;min-height:180px}
+.signature{color:var(--rose);font-style:italic;text-align:right;font-size:21px;margin-top:24px}
+.counter{text-align:center}.counter .number{font-size:clamp(42px,10vw,66px);color:var(--rose);font-weight:400}.counter p{color:var(--muted);line-height:1.7}
+.settings{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.settings input{max-width:190px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fffdfa;color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.photo{min-height:180px;border:1px dashed #d8c7c2;border-radius:16px;background:#fbf8f5;display:grid;place-items:center;overflow:hidden;position:relative;color:#9a8580;text-align:center;padding:12px;font:13px Arial,sans-serif}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.photo input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.note{text-align:center;color:var(--muted);font:12px/1.7 Arial,sans-serif;margin-top:14px}
+.music{position:fixed;right:16px;bottom:16px;border:1px solid #dfd2cd;background:#fffdfa;color:#735d5a;border-radius:99px;padding:11px 15px;z-index:5;box-shadow:0 5px 20px #00000010;cursor:pointer;font:12px Arial,sans-serif}
+.petal{position:fixed;top:-30px;z-index:4;pointer-events:none;color:#c98d91;animation:fall linear forwards;opacity:.7}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg);opacity:0}}
+.hidden{display:none}.reveal{animation:rise .8s ease both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+footer{text-align:center;padding:30px 15px 55px;color:#a69b95;font-size:13px}
+@media(max-width:520px){.gallery{grid-template-columns:1fr 1fr}.photo{min-height:145px}.letter{font-size:17px}}
+</style>
+</head>
+<body>
+<button class="music" id="musicBtn" aria-label="Включить музыку">♫ Включить музыку</button>
+<header class="hero">
+ <div class="wrap">
+  <div class="kicker">маленькое письмо для тебя</div>
+  <h1>Анастасия<span style="color:#bd8589">.</span></h1>
+  <p class="subtitle">Есть слова, которые хочется не просто сказать, а сохранить. Это письмо — одно из них.</p>
+  <button class="envelope-button" id="openBtn">Открыть письмо&nbsp; ♡</button>
+  <div class="small">сделано с любовью</div>
+ </div>
+</header>
+<main id="content" class="hidden">
+ <section class="wrap reveal">
+  <article class="paper">
+   <div class="kicker" style="text-align:center;margin-bottom:12px">от всего сердца</div>
+   <h2>Моей Анастасии</h2>
+   <div class="letter" id="letter"></div>
+   <div class="signature">Твой человек ♡</div>
+  </article>
+ </section>
+ <section class="wrap reveal">
+  <div class="paper counter">
+   <div class="kicker">наша история</div>
+   <h2>Каждый день — часть нас</h2>
+   <div class="number" id="days">—</div>
+   <p>дней с того момента, как началась наша история</p>
+   <div class="settings">
+    <label class="note" style="width:100%">Укажи дату, когда вы начали встречаться:</label>
+    <input type="date" id="startDate" aria-label="Дата начала отношений">
+   </div>
+   <div class="note">Дата сохраняется в этом браузере. Перед публикацией можешь вписать её в настройках сайта.</div>
+  </div>
+ </section>
+ <section class="wrap reveal">
+  <div class="paper">
+   <div class="kicker" style="text-align:center">наши моменты</div>
+   <h2>То, что хочется беречь</h2>
+   <div class="gallery">
+    <div class="photo"><img src="photos/our-photo-1.jpeg" alt="Наше совместное фото"></div>
+    <label class="photo">Добавить наше фото 2<input type="file" accept="image/*"></label>
+    <label class="photo">Добавить наше фото 3<input type="file" accept="image/*"></label>
+    <label class="photo">Добавить наше фото 4<input type="file" accept="image/*"></label>
+   </div>
+   <p class="note">Ваше первое совместное фото уже встроено в сайт и будет видно Анастасии по ссылке. Дополнительные фото, выбранные через поля ниже, пока доступны только в предпросмотре на этом устройстве.</p>
+  </div>
+ </section>
+ <section class="wrap reveal">
+  <div class="paper" style="text-align:center">
+   <div class="kicker">и самое главное</div>
+   <h2>Я выбираю нас</h2>
+   <p style="font-size:18px;line-height:1.9;color:#746963">Не идеальную историю, в которой никто не ошибается, а настоящую — где есть честность, забота, поддержка и желание становиться лучше друг для друга.</p>
+  </div>
+ </section>
+</main>
+<footer>Для Анастасии, с теплом и нежностью ♡</footer>
+<script>
+const message = `Анастасия,
+
+Я хочу, чтобы ты знала, насколько много ты для меня значишь. Я благодарен за тебя, за наши дни, разговоры, улыбки, за обычные моменты рядом, которые со временем становятся самыми дорогими воспоминаниями.
+
+Я понимаю, что в наших отношениях не всё всегда было так, как хотелось бы. Я тоже ошибался: иногда мог не услышать тебя, не заметить, что тебе нужна поддержка, или не показать поступками то, что чувствую. Мне жаль за моменты, когда из-за моих слов или действий тебе было грустно или одиноко. Я не хочу оправдываться — я хочу учиться понимать тебя лучше и подтверждать свои чувства не только словами, но и делами.
+
+Спасибо тебе за терпение, искренность и за то, что делишься со мной своей жизнью. Я ценю твою заботу, твою индивидуальность и всё то особенное, что есть именно в тебе. Мне важно, чтобы рядом со мной ты чувствовала себя любимой, услышанной и уважаемой.
+
+Я не обещаю, что стану идеальным. Но обещаю стараться: разговаривать честно, не убегать от сложных тем, признавать ошибки, быть внимательнее и беречь то, что между нами есть. Я хочу, чтобы у нас было общее будущее, наполненное маленькими радостями, взаимной поддержкой, доверием и новыми воспоминаниями.
+
+Я люблю тебя, Настя. И мне хочется каждый день делать так, чтобы ты чувствовала это не только сегодня, читая письмо, но и в обычной жизни.
+
+Спасибо, что ты есть. ♡`;
+const openBtn=document.getElementById('openBtn'), content=document.getElementById('content');
+openBtn.addEventListener('click',()=>{
+ openBtn.textContent='Письмо открыто ♡'; openBtn.disabled=true;
+ content.classList.remove('hidden'); content.scrollIntoView({behavior:'smooth'});
+ const el=document.getElementById('letter'); let i=0;
+ const type=()=>{if(i<message.length){el.textContent+=message.slice(i,i+3);i+=3;setTimeout(type,24)}};
+ setTimeout(type,450); petals(24);
+});
+function petals(n){for(let i=0;i<n;i++){let p=document.createElement('span');p.className='petal';p.textContent=Math.random()>.5?'✿':'❀';p.style.left=Math.random()*100+'vw';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDuration=(5+Math.random()*6)+'s';p.style.fontSize=(12+Math.random()*15)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),12000)}}
+setInterval(()=>{if(!content.classList.contains('hidden'))petals(2)},1800);
+const dateInput=document.getElementById('startDate'), daysEl=document.getElementById('days');
+dateInput.value=localStorage.getItem('anastasiaStartDate')||'2026-05-15';
+function updateDays(){if(!dateInput.value){daysEl.textContent='♡';return}let start=new Date(dateInput.value+'T00:00:00');let now=new Date();now.setHours(0,0,0,0);let d=Math.floor((now-start)/86400000);daysEl.textContent=d>=0?d.toLocaleString('ru-RU'):'♡'}
+dateInput.addEventListener('change',()=>{localStorage.setItem('anastasiaStartDate',dateInput.value);updateDays()});updateDays();
+document.querySelectorAll('.photo input').forEach(input=>input.addEventListener('change',e=>{let file=e.target.files[0];if(!file)return;let label=e.target.parentElement;let old=label.querySelector('img');if(old)old.remove();let img=document.createElement('img');img.src=URL.createObjectURL(file);label.appendChild(img)}));
+// A soft original ambient melody generated in the browser; starts only after the visitor taps the music button.
+let audioCtx=null, playing=false, timers=[];
+function playMusic(){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];let idx=0;
+ function note(){if(!playing)return;let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[idx++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.35);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+2.1);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+2.2);timers.push(setTimeout(note,1500))}
+ note()}
+document.getElementById('musicBtn').addEventListener('click',async()=>{let b=document.getElementById('musicBtn');if(!playing){playing=true;await (audioCtx?.resume?.()||Promise.resolve());playMusic();b.textContent='Ⅱ Выключить музыку'}else{playing=false;timers.forEach(clearTimeout);timers=[];if(audioCtx)await audioCtx.suspend();b.textContent='♫ Включить музыку'}});
+</script>
+</body>
+</html>
